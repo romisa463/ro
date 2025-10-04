@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منيو مطبخ الحاجة الأسبوعي الاحترافي</title>
+    <!-- تحميل Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل أيقونات Font Awesome الاحترافية -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" xintegrity="sha512-SnH5WK+bZxgPHs44uWIX+LLMD/2j8uK3K9Y9xV03Tf9nI5gI2F1l9z2d7y48T5J9P03Y5JdC5Jp2lP9Y5gZ7Jq5w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- تضمين خط مناسب يدعم العربية بوضوح -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* تعريف الخطوط */
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f7f7f0; /* خلفية خفيفة جداً للمتصفح */
+        }
+        .title-font {
+            font-family: 'Aref Ruqaa', serif; /* خط الرقعة للعنوان لمظهر أصيل */
+        }
+
+        /* الألوان الترابية المعرّفة: */
+        /* بني داكن (خشب): #5a3e36 */
+        /* زيتوني (الرأس): #7b8e50 */
+        /* ذهبي (الزخرفة): #d4b570 */
+        /* كريمي/خلفية: #fcfbf6 */
+
+        .menu-frame {
+            background-color: #fcfbf6; /* خلفية كريمية فاتحة جداً */
+            /* إطار خشبي بني داكن */
+            border: 14px solid #5a3e36; 
+            /* ظل قوي مع إطار ذهبي داخلي أثقل لعمق أكبر */
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), 0 0 0 7px #d4b570 inset; 
+        }
+
+        /* تصميم عنوان اليوم */
+        .day-header {
+            background-color: #7b8e50; /* لون زيتوني دافئ */
+            color: #fcfbf6; /* نص فاتح */
+            border-radius: 8px 8px 0 0;
+            padding: 1rem 1.25rem;
+            font-weight: 800;
+            font-size: 1.35rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        /* تصميم تفاصيل الطبق */
+        .dish-details {
+            border-right: 8px solid #d4b570; /* خط ذهبي عريض للزخرفة */
+            background-color: #fffefd; 
+            color: #3e2723; /* بني غامق للنص */
+            padding: 1rem;
+            font-size: 1.15rem;
+            line-height: 1.6;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end; /* المحاذاة لليمين */
+        }
+        .dish-details .icon {
+            font-size: 2rem;
+            margin-left: 1.25rem;
+            color: #5a3e36; /* لون الأيقونة: بني داكن */
+            width: 40px; /* لتثبيت العرض ومنع اهتزاز النص */
+            text-align: center;
+        }
+
+        /* مظهر البطاقة العامة لليوم وإضافة "الحركان" */
+        .day-card {
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        }
+        .day-card:hover {
+            transform: translateY(-6px) scale(1.02); /* رفع خفيف مع تكبير بسيط */
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3); /* ظل أعمق عند التحريك */
+        }
+        
+        /* تجميل رقم الهاتف */
+        .phone-number {
+            font-size: 3.5rem;
+            padding: 0.75rem 3rem;
+            display: inline-block;
+            border-radius: 9999px; 
+            background-color: #5a3e36; /* بني داكن */
+            color: #d4b570; /* ذهبي */
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+            transition: background-color 0.3s;
+        }
+
+        /* تجميل العنوان الرئيسي */
+        .main-title {
+            font-size: 70px;
+            font-weight: 900;
+            color: #5a3e36;
+            text-shadow: 4px 4px 6px rgba(212, 181, 112, 0.9); /* ظل ذهبي قوي */
+        }
+
+        @media (max-width: 768px) {
+
+            .menu-frame {
+                border: 8px solid #5a3e36;
+                padding: 1rem;
+            }
+            .dish-details {
+                font-size: 1rem;
+            }
+            .phone-number {
+                font-size: 2.5rem;
+                padding: 0.5rem 1.5rem;
+            }
+            .main-title {
+                font-size: 48px;
+            }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 flex justify-center items-center min-h-screen">
+
+    <div class="menu-frame w-full max-w-4xl p-6 md:p-12 rounded-xl">
+        <!-- قسم العنوان والشعار -->
+        <header class="text-center mb-10">
+            <h1 class="main-title title-font tracking-wider mb-4">
+                مطبخ الحاجة
+            </h1>
+            <div class="text-2xl font-bold text-[#a0522d] border-t-4 border-b-4 border-[#d4b570] py-3 inline-block px-10">
+                "من إيد الحاجة... طعم تاني"
+            </div>
+            <h2 class="text-3xl mt-6 font-bold text-[#7b8e50]">
+                قائمة الطعام الأسبوعية
+            </h2>
+        </header>
+
+        <!-- جدول المنيو الأسبوعي -->
+        <main class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <!-- السبت -->
+            <div class="day-card rounded-xl overflow-hidden">
+                <div class="day-header">السبت</div>
+                <div class="dish-details">
+                    مكرونة نجرسكو بالصوص الأبيض الغني
+                    <span class="icon"><i class="fa-solid fa-utensils"></i></span>
+                </div>
+            </div>
+
+            <!-- الأحد -->
+            <div class="day-card rounded-xl overflow-hidden">
+                <div class="day-header">الأحد</div>
+                <div class="dish-details">
+                    أرز أبيض وشرائح لحمة بالصوص المميز
+                    <span class="icon"><i class="fa-solid fa-plate-wheat"></i></span>
+                </div>
+            </div>
+
+            <!-- الإثنين -->
+            <div class="day-card rounded-xl overflow-hidden">
+                <div class="day-header">الإثنين</div>
+                <div class="dish-details">
+                    كفتة  + أرز بسمتي أو مكرونة حمراء
+                    <span class="icon"><i class="fa-solid fa-burger"></i></span>
+                </div>
+            </div>
+
+            <!-- الثلاثاء -->
+            <div class="day-card rounded-xl overflow-hidden">
+                <div class="day-header">الثلاثاء</div>
+                <div class="dish-details">
+                    طبق محشي مشكل مع الدجاج المحمر
+                    <span class="icon"><i class="fa-solid fa-drumstick-bite"></i></span>
+                </div>
+            </div>
+
+            <!-- الأربعاء -->
+            <div class="day-card rounded-xl overflow-hidden">
+                <div class="day-header">الأربعاء</div>
+                <div class="dish-details">
+                    طاجن خضار باللحمة مع الأرز الأبيض
+                    <span class="icon"><i class="fa-solid fa-pot-food"></i></span>
+                </div>
+            </div>
+
+            <!-- الخميس -->
+            <div class="day-card rounded-xl overflow-hidden">
+                <div class="day-header">الخميس</div>
+                <div class="dish-details">
+                    سمك أو كفتة  + أرز صيادية
+                    <span class="icon"><i class="fa-solid fa-fish"></i></span>
+                </div>
+            </div>
+
+            <!-- الجمعة (طبق نهاية الأسبوع) -->
+            <div class="day-card rounded-xl overflow-hidden col-span-1 md:col-span-2 lg:col-span-3 max-w-lg mx-auto w-full">
+                <div class="day-header text-center">الجمعة - طبق نهاية الأسبوع</div>
+                <div class="dish-details text-center font-bold text-lg justify-center">
+                    حواوشي بلدي أصلي أو كبدة إسكندراني بالتوابل
+                    <span class="icon"><i class="fa-solid fa-bread-slice"></i></span>
+                </div>
+            </div>
+            
+        </main>
+
+        <!-- قسم معلومات الاتصال -->
+        <footer class="text-center mt-12 pt-6 border-t-4 border-double border-[#7b8e50]">
+            <p class="text-2xl text-[#5a3e36] font-bold mb-4">
+                للطلبات والتوصيل السريع:
+            </p>
+            <a href="tel:01004082810" class="phone-number">
+                01004082810
+            </a>
+            <p class="text-sm text-stone-600 mt-4">
+                 - بالهنا والشفا لزبائن مطبخ الحاجة
+            </p>
+        </footer>
+    </div>
+
+</body>
+</html>
